@@ -92,11 +92,16 @@ void Game::run() {
             dt *= 0.5f;
         }
 
+        // Input is delivered once per frame: key presses are one-shot events, so handing them to
+        // every fixed step would double-apply them (or drop them on frames with no step).
+        if (!m_paused && m_running && !m_stateStack.empty()) {
+            m_stateStack.back()->handleInput(input);
+        }
+
         while (!m_paused && m_running && accumulator >= dt) {
             accumulator -= dt;
 
             if (!m_stateStack.empty()) {
-                m_stateStack.back()->handleInput(input);
                 m_stateStack.back()->tick(dt);
             }
         }

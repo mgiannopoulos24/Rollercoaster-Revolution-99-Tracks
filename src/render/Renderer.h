@@ -4,8 +4,10 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
+#include <map>
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace rr99 {
@@ -56,7 +58,26 @@ public:
     void drawTextCentered(int y, const std::string& text, SDL_Color color, int size = 16);
     int textWidth(const std::string& text, int size = 16);
 
+    // Exact pixel-size text with optional outline and alpha (fonts cached per size/outline)
+    void drawTextPx(
+        int x, int y, const std::string& text, SDL_Color color, int px, int outline = 0, bool bold = false);
+    int textWidthPx(const std::string& text, int px, bool bold = false);
+
+    // Shapes (alpha blended)
+    void fillGradientRect(const SDL_Rect& rect, SDL_Color from, SDL_Color to, bool horizontal = false);
+    void fillRoundedRect(const SDL_Rect& rect, int radius, SDL_Color color);
+    void fillRoundedGradient(const SDL_Rect& rect, int radius, SDL_Color from, SDL_Color to);
+    void drawRoundedRect(const SDL_Rect& rect, int radius, SDL_Color color, int thickness = 1);
+    void drawThickLine(float x1, float y1, float x2, float y2, float thickness, SDL_Color color);
+    void fillCircle(float cx, float cy, float radius, SDL_Color color);
+
 private:
+    TTF_Font* fontFor(int px, int outline, bool bold);
+    void fillRoundedImpl(const SDL_Rect& rect, int radius, SDL_Color from, SDL_Color to);
+
+    std::string m_fontPath;
+    std::map<std::pair<int, int>, TTF_Font*> m_fontCache;
+
     SDL_Window* m_window = nullptr;
     SDL_Renderer* m_renderer = nullptr;
     TTF_Font* m_font = nullptr;
