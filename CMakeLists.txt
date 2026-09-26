@@ -45,15 +45,16 @@ configure_file(
     @ONLY
 )
 
-# Collect source files
-file(GLOB_RECURSE SRC_FILES
+# Collect source files. CONFIGURE_DEPENDS re-runs the glob when files are added,
+# so a fresh checkout never links against a stale file list.
+file(GLOB_RECURSE LIB_SOURCES CONFIGURE_DEPENDS
     "src/*.cpp"
 )
+list(REMOVE_ITEM LIB_SOURCES "${CMAKE_SOURCE_DIR}/src/main.cpp")
 
-# For now, just a simple executable
-add_executable(${PROJECT_NAME} ${SRC_FILES})
+add_library(rr99_core STATIC ${LIB_SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE
+target_include_directories(rr99_core PUBLIC
     src
     src/core
     src/db
@@ -69,10 +70,31 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_BINARY_DIR}/generated
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE
+target_link_libraries(rr99_core PUBLIC
     SDL2::SDL2
     SDL2::SDL2_image
     SDL2::SDL2_mixer
     SDL2::SDL2_ttf
     SQLite3::SQLite3
 )
+
+add_executable(${PROJECT_NAME} src/main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE rr99_core)
+
+# Tests
+option(RR99_BUILD_TESTS "Build the unit test suite" ON)
+
+if(RR99_BUILD_TESTS)
+    enable_testing()
+
+    file(GLOB TEST_SOURCES CONFIGURE_DEPENDS
+        "test/*.cpp"
+    )
+
+    add_executable(rr99_tests ${TEST_SOURCES})
+    target_link_libraries(rr99_tests PRIVATE rr99_core)
+    target_include_directories(rr99_tests PRIVATE test)
+    target_compile_definitions(rr99_tests PRIVATE RR99_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
+    add_test(NAME rr99_tests COMMAND rr99_tests)
+endif()

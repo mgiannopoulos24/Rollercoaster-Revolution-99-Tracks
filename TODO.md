@@ -317,27 +317,27 @@ Rollercoaster-Revolution-99/
 - [x] `tools/LevelEditor` — 2D grid canvas, block-based drag-and-drop segment palette, connection-point validation, element placement, properties panel, live play-test, train preview dropdown, JSON export (src/tools/LevelEditor.h/.cpp)
 
 ### Phase 3 — Core Gameplay Loop
-- [ ] `game/GameState` — state machine with Enter/Exit/Tick/Draw/HandleInput
-- [ ] `game/PlayState` — active gameplay: physics, input, tokens, power-ups, crash/complete detection
-- [ ] `game/TrainSelector` — pre-level train selection UI with stat comparison
-- [ ] `game/HappinessSystem` — passenger happiness curve (speed → mood)
-- [ ] `game/PassengerSystem` — passenger count, ejection on hard bumps/near-misses, score multiplier
-- [ ] `game/ScoreManager` — multi-factor scoring (speed, tokens, time, happiness, passenger count multiplier)
-- [ ] `game/PowerUpManager` — 5 power-ups: nitro boost, sticky wheels, wings, magnet, slow motion; single-active rule, duration timers, visual/SFX feedback
-- [ ] `render/Camera` — follow train, dynamic zoom (out on drops, in on tunnels), look-ahead, parallax backgrounds + foreground
-- [ ] `render/ParticleSystem` — splash, sparks, sparkles, smoke, passenger ejection trajectories
-- [ ] `render/WeatherSystem` — rain, snow, lightning per-level weather effects
-- [ ] `render/ui/HUD` — anchor-based layout, speedometer, token counter, happiness meter, passenger count, power-up timer, pause button
+- [x] `game/GameState` — state machine with Enter/Exit/Tick/Draw/HandleInput
+- [x] `game/PlayState` — active gameplay: physics, input, tokens, power-ups, crash/complete detection
+- [x] `game/TrainSelector` — pre-level train selection UI with stat comparison
+- [x] `game/HappinessSystem` — passenger happiness curve (speed → mood)
+- [x] `game/PassengerSystem` — passenger count, ejection on hard bumps/near-misses, score multiplier
+- [x] `game/ScoreManager` — multi-factor scoring (speed, tokens, time, happiness, passenger count multiplier)
+- [x] `game/PowerUpManager` — 5 power-ups: nitro boost, sticky wheels, wings, magnet, slow motion; single-active rule, duration timers, visual/SFX feedback
+- [x] `render/Camera` — follow train, dynamic zoom (out on drops, in on tunnels), look-ahead, parallax backgrounds + foreground
+- [x] `render/ParticleSystem` — splash, sparks, sparkles, smoke, passenger ejection trajectories
+- [x] `render/WeatherSystem` — rain, snow, lightning per-level weather effects
+- [x] `render/ui/HUD` — anchor-based layout, speedometer, token counter, happiness meter, passenger count, power-up timer, pause button
 
 ### Phase 4 — Game Modes
-- [ ] `game/MenuState` — title screen, mode selection, options, credits, demo track background
-- [ ] `game/CareerState` — 99 sequential levels, instant restart, level unlock tracking
-- [ ] `game/SurvivalState` — endless procedural tracks, increasing difficulty, loading screen on restart
-- [ ] `game/HotSeatState` — two-player turn-based competition on same track
-- [ ] `game/GhostRaceState` — ghost recording playback, semi-transparent ghost train, input timestamp recording, ghost BLOB storage in SQLite
-- [ ] `game/ProgressManager` — persist unlocks, scores, tokens, achievements via `DatabaseManager`; FS.syncfs on Emscripten
-- [ ] `render/ui/LevelSelectScreen` — 99-level grid with stars, scores, lock states
-- [ ] `render/ui/LoadingScreen` — progress bar, level preview, animated graphic
+- [x] `game/MenuState` — title screen, mode selection, options, credits, demo track background
+- [x] `game/CareerState` — 99 sequential levels, instant restart, level unlock tracking
+- [x] `game/SurvivalState` — endless procedural tracks, increasing difficulty, loading screen on restart
+- [x] `game/HotSeatState` — two-player turn-based competition on same track
+- [x] `game/GhostRaceState` — ghost recording playback, semi-transparent ghost train, input timestamp recording, ghost BLOB storage in SQLite
+- [x] `game/ProgressManager` — persist unlocks, scores, tokens, achievements via `DatabaseManager`; FS.syncfs on Emscripten
+- [x] `render/ui/LevelSelectScreen` — 99-level grid with stars, scores, lock states
+- [x] `render/ui/LoadingScreen` — progress bar, level preview, animated graphic
 
 ### Phase 5 — Audio & Polish
 - [ ] `audio/AudioManager` — music streaming, SFX channels, volume controls, fade transitions, Emscripten audio context resume
@@ -355,12 +355,12 @@ Rollercoaster-Revolution-99/
 - [ ] Foot-tapping background music tracks
 
 ### Phase 6 — Testing & Release
-- [ ] `test/test_physics.cpp` — physics unit tests (gravity, acceleration, nitro impulse, crash thresholds, G-force, multi-car constraints)
-- [ ] `test/test_track.cpp` — track validation tests
-- [ ] `test/test_scoring.cpp` — scoring logic tests (including passenger count multiplier)
-- [ ] `test/test_happiness.cpp` — happiness curve tests
-- [ ] `test/test_progress.cpp` — save/load persistence tests
-- [ ] `test/test_database.cpp` — SQLite migration, CRUD, ghost BLOB, Emscripten sync, corruption recovery
+- [x] `test/test_physics.cpp` — physics unit tests (gravity, acceleration, nitro impulse, crash thresholds, G-force, multi-car constraints)
+- [x] `test/test_track.cpp` — track validation tests
+- [x] `test/test_scoring.cpp` — scoring logic tests (including passenger count multiplier)
+- [x] `test/test_happiness.cpp` — happiness curve tests
+- [x] `test/test_progress.cpp` — save/load persistence tests
+- [x] `test/test_database.cpp` — SQLite migration, CRUD, ghost BLOB, Emscripten sync, corruption recovery
 - [ ] All 99 track layout files authored and validated (using LevelEditor tool)
 - [ ] Emscripten WebAssembly build with HTML5 shell, IndexedDB persistence, audio resume
 - [ ] Packaging: Windows installer, macOS `.app`/`.dmg`, Linux `.deb`/Flatpak, Android APK/AAB, iOS `.ipa`

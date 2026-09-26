@@ -54,6 +54,7 @@ private:
     PowerUpType m_activeType = PowerUpType::NitroBoost;
     float m_remainingTime = 0.0f;
     float m_totalDuration = 0.0f;
+    bool m_burstApplied = false;
 };
 
 } // namespace rr99

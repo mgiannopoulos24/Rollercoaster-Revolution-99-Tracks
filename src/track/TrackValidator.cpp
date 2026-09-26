@@ -4,6 +4,9 @@
 #include "TrackLayout.h"
 #include "physics/CoasterPhysics.h"
 #include "physics/TrackSegment.h"
+#include "physics/Train.h"
+
+#include <vector>
 
 namespace rr99 {
 
@@ -153,39 +156,88 @@ bool TrackValidator::checkNoGaps(const TrackLayout& layout) {
     return true;
 }
 
-bool TrackValidator::checkReachableFinish(const TrackLayout& layout) {
-    float simSpeed = 30.0f;
-    bool stuck = false;
+namespace {
 
-    for (int i = 0; i < layout.getSegmentCount(); ++i) {
-        auto* seg = layout.getSegment(i);
-        if (!seg)
-            return false;
+// Simulates one train type over the whole track with the same physics the game
+// uses, driving conservatively: hold the middle of each segment's safe speed
+// window. Returns false if the train derails or never reaches the end.
+bool completesTrack(const TrackLayout& layout, TrainType type) {
+    const float dt = 1.0f / 60.0f;
+    const int segmentCount = layout.getSegmentCount();
+    if (segmentCount == 0) {
+        return false;
+    }
 
-        float drag = seg->getFrictionCoeff() * simSpeed * simSpeed;
-        simSpeed -= drag;
-
-        float gravityEffect = CoasterPhysics::GRAVITY;
-        if (seg->getHeightDelta() < 0.0f) {
-            simSpeed += gravityEffect * std::abs(seg->getHeightDelta()) / seg->getLength();
-        } else if (seg->getHeightDelta() > 0.0f) {
-            simSpeed -= gravityEffect * seg->getHeightDelta() / seg->getLength();
-        }
-
-        if (simSpeed < 0.0f) {
-            stuck = true;
-            break;
-        }
-
-        if (seg->getType() == SegmentType::Jump && simSpeed < seg->getMinSafeSpeed()) {
+    std::vector<float> segmentStarts;
+    segmentStarts.reserve(static_cast<size_t>(segmentCount) + 1);
+    float cumulative = 0.0f;
+    segmentStarts.push_back(0.0f);
+    for (int i = 0; i < segmentCount; ++i) {
+        const auto* segment = layout.getSegment(i);
+        if (!segment) {
             return false;
         }
-        if (seg->getType() == SegmentType::Loop && simSpeed < seg->getMinSafeSpeed()) {
+        cumulative += segment->getLength();
+        segmentStarts.push_back(cumulative);
+    }
+    const float trackLength = cumulative;
+    if (trackLength <= 0.0f) {
+        return false;
+    }
+
+    Train train(type);
+    CoasterPhysics physics;
+    for (int i = 0; i < train.getCarCount(); ++i) {
+        train.getCar(i).speed = 30.0f;
+    }
+
+    // A minute of simulated time is far longer than any hand-authored track.
+    const int maxTicks = 60 * 60;
+    for (int tick = 0; tick < maxTicks; ++tick) {
+        const float position = train.getCar(0).trackPosition;
+        if (position >= trackLength) {
+            return true;
+        }
+
+        int index = segmentCount - 1;
+        for (int i = 0; i < segmentCount; ++i) {
+            if (position >= segmentStarts[static_cast<size_t>(i)] && position < segmentStarts[static_cast<size_t>(i) + 1]) {
+                index = i;
+                break;
+            }
+        }
+
+        const auto* segment = layout.getSegment(index);
+        if (!segment) {
+            return false;
+        }
+
+        const float speed = train.getCar(0).speed;
+        const float target = (segment->getMinSafeSpeed() + segment->getMaxSafeSpeed()) * 0.5f;
+        const bool accelerating = speed < target;
+        const bool braking = speed > target;
+
+        physics.tick(train, *segment, dt, accelerating, braking, false);
+
+        if (physics.getLastResult().crashed) {
             return false;
         }
     }
 
-    return !stuck;
+    return false;
+}
+
+} // namespace
+
+bool TrackValidator::checkReachableFinish(const TrackLayout& layout) {
+    // A track counts as completable when at least one train type can get to the
+    // end of it, which is exactly what the validator promises the level editor.
+    for (auto type : { TrainType::Light, TrainType::Medium, TrainType::Heavy }) {
+        if (completesTrack(layout, type)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool TrackValidator::checkValidLoopSpeeds(const TrackLayout& layout) {

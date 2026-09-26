@@ -13,7 +13,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Straight:
             props.heightDelta = 0.0f;
             props.length = 50.0f;
-            props.frictionCoeff = 0.02f;
+            props.frictionCoeff = 0.005f;
             props.minSafeSpeed = 0.0f;
             props.maxSafeSpeed = 100.0f;
             props.gForceMultiplier = 0.0f;
@@ -22,7 +22,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Curve:
             props.heightDelta = 0.0f;
             props.length = 40.0f;
-            props.frictionCoeff = 0.04f;
+            props.frictionCoeff = 0.01f;
             props.minSafeSpeed = 5.0f;
             props.maxSafeSpeed = 60.0f;
             props.gForceMultiplier = 1.5f;
@@ -31,7 +31,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Drop:
             props.heightDelta = -30.0f;
             props.length = 35.0f;
-            props.frictionCoeff = 0.01f;
+            props.frictionCoeff = 0.003f;
             props.minSafeSpeed = 0.0f;
             props.maxSafeSpeed = 100.0f;
             props.gForceMultiplier = 0.5f;
@@ -40,7 +40,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Jump:
             props.heightDelta = -10.0f;
             props.length = 25.0f;
-            props.frictionCoeff = 0.01f;
+            props.frictionCoeff = 0.004f;
             props.minSafeSpeed = 15.0f;
             props.maxSafeSpeed = 80.0f;
             props.gForceMultiplier = 0.3f;
@@ -49,7 +49,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Loop:
             props.heightDelta = 60.0f;
             props.length = 60.0f;
-            props.frictionCoeff = 0.05f;
+            props.frictionCoeff = 0.01f;
             props.minSafeSpeed = 25.0f;
             props.maxSafeSpeed = 70.0f;
             props.gForceMultiplier = 3.0f;
@@ -58,7 +58,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::Tunnel:
             props.heightDelta = 0.0f;
             props.length = 30.0f;
-            props.frictionCoeff = 0.03f;
+            props.frictionCoeff = 0.007f;
             props.minSafeSpeed = 0.0f;
             props.maxSafeSpeed = 80.0f;
             props.gForceMultiplier = 0.0f;
@@ -67,7 +67,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::WaterSplash:
             props.heightDelta = -5.0f;
             props.length = 20.0f;
-            props.frictionCoeff = 0.15f;
+            props.frictionCoeff = 0.045f;
             props.minSafeSpeed = 5.0f;
             props.maxSafeSpeed = 60.0f;
             props.gForceMultiplier = 0.5f;
@@ -76,7 +76,7 @@ SegmentProperties TrackSegment::getDefaultProperties(SegmentType type) {
         case SegmentType::FallingTrack:
             props.heightDelta = -40.0f;
             props.length = 45.0f;
-            props.frictionCoeff = 0.02f;
+            props.frictionCoeff = 0.008f;
             props.minSafeSpeed = 10.0f;
             props.maxSafeSpeed = 70.0f;
             props.gForceMultiplier = 1.0f;

@@ -33,7 +33,7 @@ TrainProperties Train::getDefaultProperties(TrainType type) {
             break;
         case TrainType::Heavy:
             props.mass = 1.8f;
-            props.drag = 0.030f;
+            props.drag = 0.024f;
             props.maxSpeed = 65.0f;
             props.grip = 1.0f;
             props.acceleration = 20.0f;

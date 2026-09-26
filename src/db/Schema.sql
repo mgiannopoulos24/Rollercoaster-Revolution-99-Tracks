@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS schema_version (
 
 CREATE TABLE IF NOT EXISTS levels (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    level_number INTEGER UNIQUE,
     unlocked BOOLEAN DEFAULT 0,
     best_score INTEGER DEFAULT 0,
     tokens_collected INTEGER DEFAULT 0,

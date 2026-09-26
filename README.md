@@ -147,6 +147,18 @@ find src/ -name '*.cpp' -o -name '*.h' | xargs clang-format -i
 
 The `.clang-format` config at the project root defines the style (based on Google style with project-specific overrides).
 
+## Tests
+
+The unit tests cover the physics, track, scoring, happiness, power-up, progress and database subsystems. They use a small self-contained harness in `test/TestHarness.h`, so there is no external test dependency to install.
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel $(nproc)
+ctest --test-dir build --output-on-failure
+```
+
+Add `-DENABLE_ASAN=ON -DENABLE_UBSAN=ON` to run them under the sanitizers. A test whose name starts with `DISABLED_` documents a known gap and is skipped rather than failed. CI runs the suite in Release, Debug and sanitizer configurations.
+
 ## Contributing
 
 Contributions are welcome! Please open an issue or pull request on GitHub.

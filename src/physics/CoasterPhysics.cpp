@@ -16,24 +16,48 @@ void CoasterPhysics::tick(
         return;
 
     applyAcceleration(train, dt, accelerating, braking);
-    applyDrag(train, dt);
+    applyDrag(train, segment, dt);
     applyGravity(train, segment, dt);
 
     if (nitroActive) {
         applyNitro(train, dt);
     }
 
+    // Clamping happens after nitro so a boost is not immediately thrown away.
+    const float ceiling = train.getProperties().maxSpeed * (nitroActive ? NITRO_SPEED_CAP : 1.0f);
+    clampSpeeds(train, ceiling);
+
     updateCarPositions(train, dt);
     calculateCarGForces(train, segment);
     detectCrashes(train, segment);
 }
 
-void CoasterPhysics::applyNitroBoost(Train& train) {
+void CoasterPhysics::clampSpeeds(Train& train, float ceiling) {
     for (int i = 0; i < train.getCarCount(); ++i) {
         auto& car = train.getCar(i);
         if (!car.derailed) {
-            car.speed += NITRO_IMPULSE;
-            car.speed = std::min(car.speed, train.getProperties().maxSpeed * 1.3f);
+            car.speed = std::clamp(car.speed, 0.0f, ceiling);
+        }
+    }
+}
+
+float CoasterPhysics::getDragCoefficient(const Train& train, const TrackSegment& segment) {
+    // Friction belongs to the track: water and loops slow a train down, straights
+    // barely touch it. A segment that declares no friction falls back to the
+    // train's own drag coefficient.
+    const float trackFriction = segment.getFrictionCoeff();
+    if (trackFriction <= 0.0f) {
+        return train.getProperties().drag;
+    }
+    return trackFriction * (train.getProperties().drag / DRAG_REFERENCE);
+}
+
+void CoasterPhysics::applyNitroBoost(Train& train) {
+    const float ceiling = train.getProperties().maxSpeed * NITRO_SPEED_CAP;
+    for (int i = 0; i < train.getCarCount(); ++i) {
+        auto& car = train.getCar(i);
+        if (!car.derailed) {
+            car.speed = std::min(car.speed + NITRO_IMPULSE, ceiling);
         }
     }
 }
@@ -68,15 +92,17 @@ void CoasterPhysics::applyAcceleration(Train& train, float dt, bool accelerating
             car.speed -= train.getProperties().braking * dt;
         }
 
-        car.speed = std::max(0.0f, std::min(car.speed, train.getProperties().maxSpeed));
+        car.speed = std::max(0.0f, car.speed);
     }
 }
 
-void CoasterPhysics::applyDrag(Train& train, float dt) {
+void CoasterPhysics::applyDrag(Train& train, const TrackSegment& segment, float dt) {
+    const float dragCoefficient = getDragCoefficient(train, segment);
+
     for (int i = 0; i < train.getCarCount(); ++i) {
         auto& car = train.getCar(i);
         if (!car.derailed) {
-            float dragForce = train.getProperties().drag * car.speed * car.speed;
+            float dragForce = dragCoefficient * car.speed * car.speed;
             car.speed -= dragForce * dt;
             if (car.speed < 0.0f)
                 car.speed = 0.0f;
@@ -85,12 +111,10 @@ void CoasterPhysics::applyDrag(Train& train, float dt) {
 }
 
 void CoasterPhysics::applyNitro(Train& train, float dt) {
-    (void)dt;
     for (int i = 0; i < train.getCarCount(); ++i) {
         auto& car = train.getCar(i);
         if (!car.derailed) {
             car.speed += NITRO_IMPULSE * dt;
-            car.speed = std::min(car.speed, train.getProperties().maxSpeed * 1.3f);
         }
     }
 }
