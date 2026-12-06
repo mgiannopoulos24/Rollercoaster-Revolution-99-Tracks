@@ -280,10 +280,8 @@ void Renderer::fillRoundedImpl(const SDL_Rect& rect, int radius, SDL_Color from,
     auto colorAt = [&](float x) {
         float t = rect.w > 0 ? (x - rect.x) / static_cast<float>(rect.w) : 0.0f;
         t = std::clamp(t, 0.0f, 1.0f);
-        return SDL_Color{ static_cast<Uint8>(from.r + (to.r - from.r) * t),
-                          static_cast<Uint8>(from.g + (to.g - from.g) * t),
-                          static_cast<Uint8>(from.b + (to.b - from.b) * t),
-                          static_cast<Uint8>(from.a + (to.a - from.a) * t) };
+        return SDL_Color{ static_cast<Uint8>(from.r + (to.r - from.r) * t), static_cast<Uint8>(from.g + (to.g - from.g) * t),
+                          static_cast<Uint8>(from.b + (to.b - from.b) * t), static_cast<Uint8>(from.a + (to.a - from.a) * t) };
     };
 
     std::vector<SDL_Vertex> verts;

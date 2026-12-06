@@ -59,8 +59,7 @@ public:
     int textWidth(const std::string& text, int size = 16);
 
     // Exact pixel-size text with optional outline and alpha (fonts cached per size/outline)
-    void drawTextPx(
-        int x, int y, const std::string& text, SDL_Color color, int px, int outline = 0, bool bold = false);
+    void drawTextPx(int x, int y, const std::string& text, SDL_Color color, int px, int outline = 0, bool bold = false);
     int textWidthPx(const std::string& text, int px, bool bold = false);
 
     // Shapes (alpha blended)

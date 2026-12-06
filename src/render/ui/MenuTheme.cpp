@@ -117,8 +117,7 @@ void MenuBackground::draw(Renderer& renderer, int w, int h) const {
     for (int i = -8; i <= 8; ++i) {
         float xTop = w * 0.5f + i * (w / 16.0f);
         float xBot = w * 0.5f + i * (w / 3.0f);
-        renderer.drawThickLine(
-            xTop, static_cast<float>(horizon), xBot, static_cast<float>(h), 1.0f, withAlpha(kPink, 0.35f));
+        renderer.drawThickLine(xTop, static_cast<float>(horizon), xBot, static_cast<float>(h), 1.0f, withAlpha(kPink, 0.35f));
     }
 
     for (const auto& s : m_sparkles) {

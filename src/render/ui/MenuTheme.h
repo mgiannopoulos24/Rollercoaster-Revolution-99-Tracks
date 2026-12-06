@@ -2,7 +2,6 @@
 #define RR99_RENDER_UI_MENUTHEME_H
 
 #include <SDL2/SDL.h>
-
 #include <array>
 #include <initializer_list>
 

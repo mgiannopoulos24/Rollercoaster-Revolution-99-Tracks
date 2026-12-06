@@ -135,19 +135,34 @@ int CreditsState::drawRoll(Renderer& renderer, int w, int top, int viewTop, int 
     for (const auto& line : kRoll) {
         int lineH = 0;
         switch (line.kind) {
-            case LineKind::Heading: lineH = 34; break;
-            case LineKind::Name: lineH = 32; break;
-            case LineKind::Text: lineH = 24; break;
-            case LineKind::Small: lineH = 20; break;
-            case LineKind::Finale: lineH = 44; break;
-            case LineKind::Badge: lineH = 50; break;
-            case LineKind::Gap: lineH = 34; break;
+            case LineKind::Heading:
+                lineH = 34;
+                break;
+            case LineKind::Name:
+                lineH = 32;
+                break;
+            case LineKind::Text:
+                lineH = 24;
+                break;
+            case LineKind::Small:
+                lineH = 20;
+                break;
+            case LineKind::Finale:
+                lineH = 44;
+                break;
+            case LineKind::Badge:
+                lineH = 50;
+                break;
+            case LineKind::Gap:
+                lineH = 34;
+                break;
         }
 
         float a = fadeAt(y, lineH);
         if (a > 0.0f && line.text) {
             switch (line.kind) {
-                case LineKind::Heading: {
+                case LineKind::Heading:
+                {
                     const int px = 14;
                     int tw = renderer.textWidthPx(line.text, px, true);
                     int cx = w / 2;
@@ -169,13 +184,15 @@ int CreditsState::drawRoll(Renderer& renderer, int w, int top, int viewTop, int 
                 case LineKind::Small:
                     centered(line.text, 11, false, withAlpha({ 170, 150, 210, 255 }, a));
                     break;
-                case LineKind::Finale: {
+                case LineKind::Finale:
+                {
                     float pulse = 0.5f + 0.5f * std::sin(m_animTimer * 3.0f);
                     centered(line.text, 30, true, withAlpha(kPink, a), 3);
                     centered(line.text, 30, true, withAlpha(kGold, a * (0.85f + 0.15f * pulse)));
                     break;
                 }
-                case LineKind::Badge: {
+                case LineKind::Badge:
+                {
                     const int px = 26;
                     int bw = renderer.textWidthPx(line.text, px, true) + 22;
                     int bh = px + 10;

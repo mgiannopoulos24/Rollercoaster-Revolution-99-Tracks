@@ -27,12 +27,9 @@ struct MenuEntry {
 };
 
 constexpr MenuEntry kEntries[] = {
-    { "CAREER", "Conquer all 99 levels" },
-    { "SURVIVAL", "Endless ride. How far can you go?" },
-    { "HOT SEAT", "Two players, one keyboard" },
-    { "GHOST RACE", "Chase your best run" },
-    { "OPTIONS", "Controls, audio & video" },
-    { "CREDITS", "The crew behind the ride" },
+    { "CAREER", "Conquer all 99 levels" },       { "SURVIVAL", "Endless ride. How far can you go?" },
+    { "HOT SEAT", "Two players, one keyboard" }, { "GHOST RACE", "Chase your best run" },
+    { "OPTIONS", "Controls, audio & video" },    { "CREDITS", "The crew behind the ride" },
 };
 
 // Height of the decorative coaster rail at horizontal position x.
@@ -189,8 +186,7 @@ void MenuState::drawButtons(Renderer& renderer, int w, int startY, int btnH, int
             renderer.fillRoundedGradient(r, radius, withAlpha(kPink, h01), withAlpha(kOrange, h01));
         }
         renderer.fillRoundedRect(r, radius, withAlpha({ 30, 18, 60, 255 }, 0.72f * (1.0f - h01)));
-        renderer.drawRoundedRect(
-            r, radius, h01 > 0.5f ? SDL_Color{ 255, 255, 255, 230 } : SDL_Color{ 140, 110, 220, 150 }, 2);
+        renderer.drawRoundedRect(r, radius, h01 > 0.5f ? SDL_Color{ 255, 255, 255, 230 } : SDL_Color{ 140, 110, 220, 150 }, 2);
 
         // Accent pip on the left
         float pipR = 5.0f + h01 * 2.0f;
