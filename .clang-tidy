@@ -13,7 +13,7 @@ Checks: >
     readability-uppercase-literal-suffix
 CheckOptions:
     - key: readability-uppercase-literal-suffix.NewSuffixes
-      value: 'u;L;uL;LL;uLL'
+      value: 'U;L;UL;LL;ULL'
     - key: readability-identifier-naming.ConstexprVariableCase
       value: 'CamelCase'
     - key: readability-identifier-naming.ConstexprVariablePrefix
